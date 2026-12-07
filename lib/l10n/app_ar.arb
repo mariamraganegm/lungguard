@@ -1,0 +1,21 @@
+{
+  "@@locale": "ar",
+  "appName": "لَنْج جارد",
+  "encrypted": "محمي بتشفير كامل بين الطرفين",
+  "welcomeBack": "أهلاً بعودتك",
+  "loginSubtitle": "سجّل الدخول لعرض فحوصاتك وتقاريرك",
+  "email": "البريد الإلكتروني",
+  "password": "كلمة المرور",
+  "forgotPassword": "نسيت كلمة المرور؟",
+  "signIn": "تسجيل الدخول",
+  "newToApp": "جديد على لَنْج جارد؟ ",
+  "createAccount": "أنشئ حساباً",
+  "hello": "مرحباً!",
+  "signupSubtitle": "لنبدأ. أنشئ حسابك لتعتني بصحة رئتيك ♡",
+  "fullName": "الاسم الكامل",
+  "emailAddress": "البريد الإلكتروني",
+  "createPassword": "أنشئ كلمة المرور",
+  "confirmPassword": "أكّد كلمة المرور",
+  "signUp": "إنشاء حساب",
+  "haveAccount": "لديك حساب بالفعل؟ "
+}

@@ -1,0 +1,21 @@
+{
+  "@@locale": "en",
+  "appName": "LungGuard",
+  "encrypted": "Protected with end-to-end encryption",
+  "welcomeBack": "Welcome back",
+  "loginSubtitle": "Sign in to see your scans and reports",
+  "email": "Email",
+  "password": "Password",
+  "forgotPassword": "Forgot password?",
+  "signIn": "Sign in",
+  "newToApp": "New to LungGuard? ",
+  "createAccount": "Create account",
+  "hello": "Hello!",
+  "signupSubtitle": "Let’s get started. Create your account to\ntake care of your lung health ♡",
+  "fullName": "Full name",
+  "emailAddress": "Email address",
+  "createPassword": "Create password",
+  "confirmPassword": "Confirm password",
+  "signUp": "Sign up",
+  "haveAccount": "Already have an account? "
+}
