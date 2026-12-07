@@ -34,7 +34,6 @@ class _LoginScreenState extends State<LoginScreen> {
     final provider = Provider.of<AppConfigProvider>(context);
     final bool isAr = provider.appLanguage == 'ar';
 
-    // دالة صغيرة تختار النص حسب اللغة
     String tr(String en, String ar) => isAr ? ar : en;
 
     return Scaffold(
@@ -79,7 +78,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
               const SizedBox(height: 26),
 
-              // العنوان الرئيسي
               Text(
                 tr('Welcome back', 'أهلاً بعودتك'),
                 textAlign: TextAlign.center,
@@ -92,7 +90,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
               const SizedBox(height: 10),
 
-              // الوصف
               Text(
                 tr('Sign in to see your scans and reports',
                     'سجّل الدخول لعرض فحوصاتك وتقاريرك'),
@@ -102,7 +99,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
               const SizedBox(height: 26),
 
-              // حقل البريد
               AuthTextField(
                 appColors: c,
                 icon: Icons.mail_outline_rounded,
@@ -113,7 +109,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
               const SizedBox(height: 14),
 
-              // حقل كلمة المرور
               AuthTextField(
                 appColors: c,
                 icon: Icons.lock_outline_rounded,
@@ -122,7 +117,6 @@ class _LoginScreenState extends State<LoginScreen> {
                 controller: _passwordController,
               ),
 
-              // نسيت كلمة المرور
               Align(
                 alignment: AlignmentDirectional.centerEnd,
                 child: TextButton(
@@ -140,7 +134,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
               const SizedBox(height: 8),
 
-              // زر تسجيل الدخول
               SizedBox(
                 height: 54,
                 child: ElevatedButton(
@@ -165,7 +158,6 @@ class _LoginScreenState extends State<LoginScreen> {
 
               const SizedBox(height: 28),
 
-              // رابط إنشاء حساب
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -189,8 +181,6 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
 
               const SizedBox(height: 60),
-
-              // النص الأمني
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
