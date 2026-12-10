@@ -1,25 +1,26 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:lungGuard/screens/signup_screen.dart';
-import 'package:provider/provider.dart';
-import '../core/provider/app_config_provider.dart';
-import '../core/provider/auth_textField.dart';
-import '../core/theme/app_colors.dart';
+import '../core/resources/app_assets.dart';
+import '../core/resources/validator.dart';
 import '../widgets/language_button.dart';
-
+import 'home_screen.dart';
+import 'signup_screen.dart';
 
 class LoginScreen extends StatefulWidget {
-  static const String routName = "login_screen";
-  final AppColors appColors;
-  const LoginScreen({super.key, required this.appColors});
+  const LoginScreen({super.key});
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController _emailController = TextEditingController();
-  final TextEditingController _passwordController = TextEditingController();
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+
+  bool _isPasswordObscured = true;
 
   @override
   void dispose() {
@@ -28,175 +29,335 @@ class _LoginScreenState extends State<LoginScreen> {
     super.dispose();
   }
 
+  void _submitLogin() {
+    if (_formKey.currentState?.validate() ?? false) {
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(builder: (context) => const HomeScreen()),
+      );
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
-    final c = widget.appColors;
-    final provider = Provider.of<AppConfigProvider>(context);
-    final bool isAr = provider.appLanguage == 'ar';
-
-    String tr(String en, String ar) => isAr ? ar : en;
+    final bool isArabic = context.locale.languageCode == 'ar';
 
     return Scaffold(
-      backgroundColor: c.surfaceColor,
+      backgroundColor: Colors.white,
       appBar: const CustomAppBar(),
       body: SafeArea(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              // الشعار
-              Center(
-                child: Container(
-                  width: 74,
-                  height: 74,
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: c.primarySoftBg,
-                    borderRadius: BorderRadius.circular(22),
-                  ),
-                  child: Image.asset("assets/images/logo.png"),
-                ),
-              ),
+          physics: const BouncingScrollPhysics(),
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 12.0),
+          child: Form(
+            key: _formKey,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                const SizedBox(height: 10),
 
-              const SizedBox(height: 10),
-
-              // اسم التطبيق
-              Text(
-                tr('LungGuard', 'لَنْج جارد'),
-                textAlign: TextAlign.center,
-                style: isAr
-                    ? GoogleFonts.cairo(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    color: c.primaryDark)
-                    : GoogleFonts.fraunces(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    color: c.primaryDark),
-              ),
-
-              const SizedBox(height: 26),
-
-              Text(
-                tr('Welcome back', 'أهلاً بعودتك'),
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 30,
-                  fontWeight: FontWeight.w800,
-                  color: c.onSurfaceColor,
-                ),
-              ),
-
-              const SizedBox(height: 10),
-
-              Text(
-                tr('Sign in to see your scans and reports',
-                    'سجّل الدخول لعرض فحوصاتك وتقاريرك'),
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 15, color: c.textMuted),
-              ),
-
-              const SizedBox(height: 26),
-
-              AuthTextField(
-                appColors: c,
-                icon: Icons.mail_outline_rounded,
-                label: tr('Email', 'البريد الإلكتروني'),
-                controller: _emailController,
-                keyboardType: TextInputType.emailAddress,
-              ),
-
-              const SizedBox(height: 14),
-
-              AuthTextField(
-                appColors: c,
-                icon: Icons.lock_outline_rounded,
-                label: tr('Password', 'كلمة المرور'),
-                isPassword: true,
-                controller: _passwordController,
-              ),
-
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: TextButton(
-                  onPressed: () {},
-                  child: Text(
-                    tr('Forgot password?', 'نسيت كلمة المرور؟'),
-                    style: TextStyle(
-                      fontSize: 14,
-                      fontWeight: FontWeight.w700,
-                      color: c.primaryColor,
+                // Top Header Logo
+                Center(
+                  child: Container(
+                    width: 68,
+                    height: 68,
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      color: Color(0xFFF3EBFA),
                     ),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 8),
-
-              SizedBox(
-                height: 54,
-                child: ElevatedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: c.primaryColor,
-                    elevation: 0,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(18),
-                    ),
-                  ),
-                  child: Text(
-                    tr('Sign in', 'تسجيل الدخول'),
-                    style: TextStyle(
-                      fontSize: 17,
-                      fontWeight: FontWeight.bold,
-                      color: c.onPrimaryColor,
-                    ),
-                  ),
-                ),
-              ),
-
-              const SizedBox(height: 28),
-
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    tr('New to LungGuard? ', 'جديد على لَنْج جارد؟ '),
-                    style: TextStyle(fontSize: 14, color: c.textMuted),
-                  ),
-                  GestureDetector(
-                    onTap: () => Navigator.pushReplacementNamed(
-                        context, SignupScreen.routName),
-                    child: Text(
-                      tr('Create account', 'أنشئ حساباً'),
-                      style: TextStyle(
-                        fontSize: 14,
-                        fontWeight: FontWeight.w700,
-                        color: c.primaryColor,
+                    child: Center(
+                      child: SvgPicture.asset(
+                        AppAssets.lungs,
+                        width: 36,
+                        height: 36,
                       ),
                     ),
                   ),
-                ],
-              ),
+                ),
 
-              const SizedBox(height: 60),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(Icons.verified_user_outlined,
-                      size: 18, color: c.textMuted),
-                  const SizedBox(width: 8),
-                  Text(
-                    tr('Protected with end-to-end encryption',
-                        'محمي بتشفير كامل بين الطرفين'),
-                    style: TextStyle(fontSize: 13, color: c.textMuted),
+                const SizedBox(height: 8),
+
+                // App Name
+                Text(
+                  'appName'.tr(),
+                  style: isArabic
+                      ? GoogleFonts.cairo(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF381467),
+                        )
+                      : GoogleFonts.fraunces(
+                          fontSize: 18,
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF381467),
+                        ),
+                ),
+
+                const SizedBox(height: 24),
+
+                // Headline "Welcome back"
+                Text(
+                  'welcomeBack'.tr(),
+                  style: isArabic
+                      ? GoogleFonts.cairo(
+                          fontSize: 26,
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF381467),
+                        )
+                      : GoogleFonts.fraunces(
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                          color: const Color(0xFF381467),
+                        ),
+                ),
+
+                const SizedBox(height: 6),
+
+                // Subtitle
+                Text(
+                  'loginSubtitle'.tr(),
+                  style: isArabic
+                      ? GoogleFonts.cairo(
+                          fontSize: 13.5,
+                          color: const Color(0xFF756A83),
+                        )
+                      : GoogleFonts.plusJakartaSans(
+                          fontSize: 13.5,
+                          color: const Color(0xFF756A83),
+                        ),
+                  textAlign: TextAlign.center,
+                ),
+
+                const SizedBox(height: 32),
+
+                // Email Field (email.svg)
+                TextFormField(
+                  controller: _emailController,
+                  validator: AppValidator.emailValidator,
+                  keyboardType: TextInputType.emailAddress,
+                  textInputAction: TextInputAction.next,
+                  style: isArabic
+                      ? GoogleFonts.cairo(fontSize: 14)
+                      : GoogleFonts.plusJakartaSans(fontSize: 14),
+                  decoration: InputDecoration(
+                    labelText: 'email'.tr(),
+                    labelStyle: const TextStyle(color: Color(0xFF8E8299)),
+                    hintText: 'ahmed.alharbi@email.com',
+                    hintStyle: const TextStyle(color: Color(0xFFB8AEC5), fontSize: 13),
+                    prefixIcon: Padding(
+                      padding: const EdgeInsets.all(12.0),
+                      child: SvgPicture.asset(
+                        AppAssets.email,
+                        width: 18,
+                        height: 18,
+                      ),
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 16),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: const BorderSide(color: Color(0xFFE2D9F3)),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: const BorderSide(color: Color(0xFFE2D9F3)),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: const BorderSide(
+                          color: Color(0xFF5B23A3), width: 1.5),
+                    ),
                   ),
-                ],
-              ),
+                ),
 
-              const SizedBox(height: 16),
-            ],
+                const SizedBox(height: 16),
+
+                // Password Field (password.svg)
+                TextFormField(
+                  controller: _passwordController,
+                  obscureText: _isPasswordObscured,
+                  validator: AppValidator.passwordValidator,
+                  textInputAction: TextInputAction.done,
+                  style: isArabic
+                      ? GoogleFonts.cairo(fontSize: 14)
+                      : GoogleFonts.plusJakartaSans(fontSize: 14),
+                  decoration: InputDecoration(
+                    labelText: 'password'.tr(),
+                    labelStyle: const TextStyle(color: Color(0xFF8E8299)),
+                    prefixIcon: Padding(
+                      padding: const EdgeInsets.all(12.0),
+                      child: SvgPicture.asset(
+                        AppAssets.password,
+                        width: 18,
+                        height: 18,
+                      ),
+                    ),
+                    suffixIcon: IconButton(
+                      icon: Icon(
+                        _isPasswordObscured
+                            ? Icons.visibility_off_outlined
+                            : Icons.visibility_outlined,
+                        color: const Color(0xFF8E8299),
+                        size: 20,
+                      ),
+                      onPressed: () {
+                        setState(() {
+                          _isPasswordObscured = !_isPasswordObscured;
+                        });
+                      },
+                    ),
+                    contentPadding: const EdgeInsets.symmetric(
+                        horizontal: 16, vertical: 16),
+                    border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: const BorderSide(color: Color(0xFFE2D9F3)),
+                    ),
+                    enabledBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: const BorderSide(color: Color(0xFFE2D9F3)),
+                    ),
+                    focusedBorder: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(16),
+                      borderSide: const BorderSide(
+                          color: Color(0xFF5B23A3), width: 1.5),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 8),
+
+                // Forgot Password Link
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton(
+                    onPressed: () {},
+                    style: TextButton.styleFrom(
+                      padding: EdgeInsets.zero,
+                      minimumSize: const Size(0, 0),
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
+                    child: Text(
+                      'forgotPassword'.tr(),
+                      style: isArabic
+                          ? GoogleFonts.cairo(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.bold,
+                              color: const Color(0xFF5B23A3),
+                            )
+                          : GoogleFonts.plusJakartaSans(
+                              fontSize: 12.5,
+                              fontWeight: FontWeight.bold,
+                              color: const Color(0xFF5B23A3),
+                            ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 28),
+
+                // Sign In Button
+                SizedBox(
+                  width: double.infinity,
+                  height: 52,
+                  child: ElevatedButton(
+                    onPressed: _submitLogin,
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: const Color(0xFF5B23A3),
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    child: Text(
+                      'signIn'.tr(),
+                      style: isArabic
+                          ? GoogleFonts.cairo(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            )
+                          : GoogleFonts.plusJakartaSans(
+                              fontSize: 16,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                // Footer Navigation Row ("New to LungGuard? Create account")
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Text(
+                      'newToApp'.tr(),
+                      style: isArabic
+                          ? GoogleFonts.cairo(
+                              fontSize: 13.5,
+                              color: const Color(0xFF756A83),
+                            )
+                          : GoogleFonts.plusJakartaSans(
+                              fontSize: 13.5,
+                              color: const Color(0xFF756A83),
+                            ),
+                    ),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.of(context).push(
+                          MaterialPageRoute(
+                            builder: (context) => const SignupScreen(),
+                          ),
+                        );
+                      },
+                      child: Text(
+                        'createAccount'.tr(),
+                        style: isArabic
+                            ? GoogleFonts.cairo(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.bold,
+                                color: const Color(0xFF5B23A3),
+                              )
+                            : GoogleFonts.plusJakartaSans(
+                                fontSize: 13.5,
+                                fontWeight: FontWeight.bold,
+                                color: const Color(0xFF5B23A3),
+                              ),
+                      ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 36),
+
+                // Security Encryption Notice
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    const Icon(
+                      Icons.shield_outlined,
+                      size: 14,
+                      color: Color(0xFF8E8299),
+                    ),
+                    const SizedBox(width: 6),
+                    Text(
+                      'encrypted'.tr(),
+                      style: isArabic
+                          ? GoogleFonts.cairo(
+                              fontSize: 11.5,
+                              color: const Color(0xFF8E8299),
+                            )
+                          : GoogleFonts.plusJakartaSans(
+                              fontSize: 11.5,
+                              color: const Color(0xFF8E8299),
+                            ),
+                    ),
+                  ],
+                ),
+
+                const SizedBox(height: 12),
+              ],
+            ),
           ),
         ),
       ),

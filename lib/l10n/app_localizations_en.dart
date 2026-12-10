@@ -12,6 +12,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'LungGuard';
 
   @override
+  String get splashSubtitle => 'Early detection. Better outcomes.';
+
+  @override
+  String get splashVersion => 'AI-assisted lung screening · v2.0';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get dataEncrypted => 'Your data is encrypted and private.';
+
+  @override
+  String get onboardingTitle1 => 'AI-powered early detection of lung cancer';
+
+  @override
+  String get onboardingSubtitle1 => 'Upload your scan and our AI model reviews it for early signs of abnormalities, then gives you a clear report to discuss with your doctor.';
+
+  @override
   String get encrypted => 'Protected with end-to-end encryption';
 
   @override

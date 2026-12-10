@@ -1,130 +1,197 @@
+import 'dart:async';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:provider/provider.dart';
-import '../core/provider/app_config_provider.dart';
-import '../core/theme/app_colors.dart';
+import '../core/resources/app_assets.dart';
 import '../widgets/language_button.dart';
-import 'package:lungGuard/screens/on_boarding.dart';
+import 'onboarding_screen.dart';
 
 class SplashScreen extends StatefulWidget {
-  static const String routName="splash_screen";
-  final AppColors appColors;
-  const SplashScreen({super.key, required this.appColors});
+  const SplashScreen({super.key});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  Timer? _timer;
+
   @override
-  void initState(){
+  void initState() {
     super.initState();
-    Future.delayed(Duration(seconds:5),(){
-      Navigator.pushReplacementNamed(context,OnboardingScreen .routName);
+    // Instantly remove native splash as soon as main detailed Flutter splash widget is mounted
+    FlutterNativeSplash.remove();
+
+    _timer = Timer(const Duration(milliseconds: 1800), () {
+      if (mounted) {
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (context) => const OnboardingScreen()),
+        );
+      }
     });
   }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
-    var porvider=Provider.of<AppConfigProvider>(context);
+    final bool isArabic = context.locale.languageCode == 'ar';
+
     return Scaffold(
       extendBodyBehindAppBar: true,
-      appBar: CustomAppBar(),
+      appBar: const CustomAppBar(),
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        decoration: BoxDecoration(
-          gradient: RadialGradient(
-            center: Alignment.topCenter,
-            radius: 0.9,
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            stops: [0.0, 0.4, 1.0],
             colors: [
-              const Color(0xFFE4D6F6), // splashGradientTop
-              const Color(0xFFF8F4FD), // splashGradientMid
-              widget.appColors.surfaceColor,  // #FFFFFF
+              Color(0xFFF3EBFA),
+              Color(0xFFFBF8FD),
+              Colors.white,
             ],
-            stops: const [0.0, 0.55, 1.0],
           ),
         ),
         child: SafeArea(
           child: Column(
             children: [
-              const Spacer(flex: 3),
-              Image.asset(
-                "assets/images/logo.png",
-                width: 200,
-                height: 200,
+              const Spacer(flex: 2),
+
+              // Glowing Circle Container with Lungs SVG Icon
+              Container(
+                width: 140,
+                height: 140,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: Colors.white,
+                  boxShadow: [
+                    BoxShadow(
+                      color: const Color(0xFF5B23A3).withValues(alpha: 0.12),
+                      blurRadius: 40,
+                      spreadRadius: 12,
+                      offset: const Offset(0, 8),
+                    ),
+                    BoxShadow(
+                      color: const Color(0xFF5B23A3).withValues(alpha: 0.05),
+                      blurRadius: 15,
+                      spreadRadius: 2,
+                      offset: const Offset(0, 2),
+                    ),
+                  ],
+                ),
+                child: Center(
+                  child: SvgPicture.asset(
+                    AppAssets.lungs,
+                    width: 65,
+                    height: 65,
+                  ),
+                ),
               ),
+
+              const SizedBox(height: 32),
+
+              // App Name "LungGuard"
               Text(
-                'LungGuard',
-                style: GoogleFonts.fraunces(
-                  fontSize: 32,
-                  fontWeight: FontWeight.w700,
-                  color: widget.appColors.primaryDark,
-                ),
+                'appName'.tr(),
+                style: isArabic
+                    ? GoogleFonts.cairo(
+                        fontSize: 34,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF381467),
+                      )
+                    : GoogleFonts.fraunces(
+                        fontSize: 38,
+                        fontWeight: FontWeight.bold,
+                        color: const Color(0xFF381467),
+                      ),
               ),
-              FractionallySizedBox(
-                widthFactor: 0.2, // سيأخذ 20% فقط من عرض الشاشة
-                child: Divider(
-                  thickness: 3,
-                  color: widget.appColors.secondaryColor,
-                  radius: BorderRadius.circular(10),
-                ),
-              ),
+
               const SizedBox(height: 8),
-              Text(
-                'Early detection. Better outcomes.',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: FontWeight.w400,
-                  color: widget.appColors.textMuted,
+
+              // Centered Purple Divider Line
+              Container(
+                width: 100,
+                height: 3.5,
+                decoration: BoxDecoration(
+                  color: const Color(0xFF5B23A3),
+                  borderRadius: BorderRadius.circular(2),
                 ),
-              ),
-              const Spacer(flex: 3),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: const BoxDecoration(
-                      color: Color(0xFF5B23A3),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF5B23A3).withOpacity(0.4),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  Container(
-                    width: 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: const Color(0xFF5B23A3).withOpacity(0.4),
-                      shape: BoxShape.circle,
-                    ),
-                  ),
-                ],
               ),
 
               const SizedBox(height: 12),
 
+              // Subtitle
               Text(
-                'AI-assisted lung screening • v2.0',
-                style: TextStyle(
-                  fontSize: 12,
-                  fontWeight: FontWeight.w500,
-                  color: widget.appColors.textMuted,
-                ),
+                'splashSubtitle'.tr(),
+                style: isArabic
+                    ? GoogleFonts.cairo(
+                        fontSize: 15,
+                        color: const Color(0xFF7B6F88),
+                        fontWeight: FontWeight.w500,
+                      )
+                    : GoogleFonts.plusJakartaSans(
+                        fontSize: 15,
+                        color: const Color(0xFF7B6F88),
+                        fontWeight: FontWeight.w500,
+                      ),
+                textAlign: TextAlign.center,
               ),
+
+              const Spacer(flex: 3),
+
+              // Page Indicator Dots
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  _buildDot(isActive: false),
+                  const SizedBox(width: 8),
+                  _buildDot(isActive: true),
+                  const SizedBox(width: 8),
+                  _buildDot(isActive: false),
+                ],
+              ),
+
+              const SizedBox(height: 18),
+
+              // Version Footer
+              Text(
+                'splashVersion'.tr(),
+                style: isArabic
+                    ? GoogleFonts.cairo(
+                        fontSize: 12,
+                        color: const Color(0xFF988C9F),
+                      )
+                    : GoogleFonts.plusJakartaSans(
+                        fontSize: 12,
+                        color: const Color(0xFF988C9F),
+                      ),
+              ),
+
               const SizedBox(height: 24),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  Widget _buildDot({required bool isActive}) {
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
+      width: isActive ? 9 : 8,
+      height: isActive ? 9 : 8,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: isActive ? const Color(0xFF5B23A3) : const Color(0xFFD6C6EC),
       ),
     );
   }

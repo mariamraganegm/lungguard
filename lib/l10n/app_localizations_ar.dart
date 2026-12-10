@@ -9,7 +9,31 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appName => 'لَنْج جارد';
+  String get appName => 'حارس الرئه';
+
+  @override
+  String get splashSubtitle => 'الكشف المبكر. نتائج أفضل.';
+
+  @override
+  String get splashVersion => 'فحص الرئة بمساعدة الذكاء الاصطناعي · v2.0';
+
+  @override
+  String get skip => 'تخطي';
+
+  @override
+  String get getStarted => 'ابدأ الآن';
+
+  @override
+  String get next => 'التالي';
+
+  @override
+  String get dataEncrypted => 'بياناتك مشفرة وخاصة.';
+
+  @override
+  String get onboardingTitle1 => 'الكشف المبكر عن سرطان الرئة بالذكاء الاصطناعي';
+
+  @override
+  String get onboardingSubtitle1 => 'ارفع فحصك ويقوم نموذج الذكاء الاصطناعي بمراجعته للكشف المبكر عن العلامات غير الطبيعية، ثم يقدم لك تقريراً واضحاً لمناقشته مع طبيبك.';
 
   @override
   String get encrypted => 'محمي بتشفير كامل بين الطرفين';

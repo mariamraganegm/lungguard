@@ -101,6 +101,19 @@ abstract class AppLocalizations {
   /// **'LungGuard'**
   String get appName;
 
+  /// No description provided for @splashSubtitle.
+  String get splashSubtitle;
+
+  /// No description provided for @splashVersion.
+  String get splashVersion;
+
+  String get skip;
+  String get getStarted;
+  String get next;
+  String get dataEncrypted;
+  String get onboardingTitle1;
+  String get onboardingSubtitle1;
+
   /// No description provided for @encrypted.
   ///
   /// In en, this message translates to:
