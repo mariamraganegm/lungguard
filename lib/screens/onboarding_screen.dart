@@ -430,8 +430,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                   ),
                           ),
                           const SizedBox(width: 8),
-                          const Icon(
-                            Icons.arrow_forward_rounded,
+                          Icon(
+                            isArabic
+                                ? Icons.arrow_back_rounded
+                                : Icons.arrow_forward_rounded,
                             color: Colors.white,
                             size: 18,
                           ),

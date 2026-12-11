@@ -5,6 +5,7 @@ import 'package:google_fonts/google_fonts.dart';
 import '../core/models/scan_model.dart';
 import '../core/resources/app_assets.dart';
 import '../widgets/language_button.dart';
+import 'symptoms_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -43,19 +44,27 @@ class _HomeScreenState extends State<HomeScreen> {
     ];
   }
 
-  void _addNewScan() {
-    setState(() {
-      _scans.insert(
-        0,
-        ScanModel(
-          id: DateTime.now().millisecondsSinceEpoch.toString(),
-          title: 'lungScan'.tr(),
-          date: DateFormat('dd MMMM yyyy').format(DateTime.now()),
-          status: 'lowRisk'.tr(),
-          isLowRisk: true,
-        ),
-      );
-    });
+  void _addNewScan() async {
+    final result = await Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (context) => const SymptomsScreen(),
+      ),
+    );
+
+    if (result == true) {
+      setState(() {
+        _scans.insert(
+          0,
+          ScanModel(
+            id: DateTime.now().millisecondsSinceEpoch.toString(),
+            title: 'lungScan'.tr(),
+            date: DateFormat('dd MMMM yyyy').format(DateTime.now()),
+            status: 'lowRisk'.tr(),
+            isLowRisk: true,
+          ),
+        );
+      });
+    }
   }
 
   void _toggleEmptyState() {
@@ -307,60 +316,63 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   // Card 1: Symptoms Check (فحص الأعراض)
                   Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.all(14.0),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.03),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF3EBFA),
-                              borderRadius: BorderRadius.circular(12),
+                    child: GestureDetector(
+                      onTap: _addNewScan,
+                      child: Container(
+                        padding: const EdgeInsets.all(14.0),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.03),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
                             ),
-                            child: SvgPicture.asset(
-                              AppAssets.heartBeats,
-                              width: 20,
-                              height: 20,
+                          ],
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF3EBFA),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: SvgPicture.asset(
+                                AppAssets.heartBeats,
+                                width: 20,
+                                height: 20,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            'symptomsCheck'.tr(),
-                            style: isArabic
-                                ? GoogleFonts.cairo(
-                                    fontSize: 13.5,
-                                    fontWeight: FontWeight.bold,
-                                    color: const Color(0xFF381467),
-                                  )
-                                : GoogleFonts.plusJakartaSans(
-                                    fontSize: 13.5,
-                                    fontWeight: FontWeight.bold,
-                                    color: const Color(0xFF381467),
-                                  ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            'twoMins'.tr(),
-                            style: const TextStyle(
-                              fontSize: 11,
-                              color: Color(0xFF8E8299),
+                            const SizedBox(height: 12),
+                            Text(
+                              'symptomsCheck'.tr(),
+                              style: isArabic
+                                  ? GoogleFonts.cairo(
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.bold,
+                                      color: const Color(0xFF381467),
+                                    )
+                                  : GoogleFonts.plusJakartaSans(
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.bold,
+                                      color: const Color(0xFF381467),
+                                    ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                          ),
-                        ],
+                            const SizedBox(height: 2),
+                            Text(
+                              'twoMins'.tr(),
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: Color(0xFF8E8299),
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
@@ -369,62 +381,65 @@ class _HomeScreenState extends State<HomeScreen> {
 
                   // Card 2: Risk Factors (عوامل الخطورة)
                   Expanded(
-                    child: Container(
-                      padding: const EdgeInsets.all(14.0),
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(20),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withValues(alpha: 0.03),
-                            blurRadius: 10,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: const Color(0xFFF3EBFA),
-                              borderRadius: BorderRadius.circular(12),
+                    child: GestureDetector(
+                      onTap: _addNewScan,
+                      child: Container(
+                        padding: const EdgeInsets.all(14.0),
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withValues(alpha: 0.03),
+                              blurRadius: 10,
+                              offset: const Offset(0, 4),
                             ),
-                            child: SvgPicture.asset(
-                              AppAssets.questions,
-                              width: 20,
-                              height: 20,
+                          ],
+                        ),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Container(
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                color: const Color(0xFFF3EBFA),
+                                borderRadius: BorderRadius.circular(12),
+                              ),
+                              child: SvgPicture.asset(
+                                AppAssets.questions,
+                                width: 20,
+                                height: 20,
+                              ),
                             ),
-                          ),
-                          const SizedBox(height: 12),
-                          Text(
-                            'riskFactors'.tr(),
-                            style: isArabic
-                                ? GoogleFonts.cairo(
-                                    fontSize: 13.5,
-                                    fontWeight: FontWeight.bold,
-                                    color: const Color(0xFF381467),
-                                  )
-                                : GoogleFonts.plusJakartaSans(
-                                    fontSize: 13.5,
-                                    fontWeight: FontWeight.bold,
-                                    color: const Color(0xFF381467),
-                                  ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          const SizedBox(height: 2),
-                          Text(
-                            'riskSubtitle'.tr(),
-                            style: const TextStyle(
-                              fontSize: 11,
-                              color: Color(0xFF8E8299),
+                            const SizedBox(height: 12),
+                            Text(
+                              'riskFactors'.tr(),
+                              style: isArabic
+                                  ? GoogleFonts.cairo(
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.bold,
+                                      color: const Color(0xFF381467),
+                                    )
+                                  : GoogleFonts.plusJakartaSans(
+                                      fontSize: 13.5,
+                                      fontWeight: FontWeight.bold,
+                                      color: const Color(0xFF381467),
+                                    ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
                             ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                        ],
+                            const SizedBox(height: 2),
+                            Text(
+                              'riskSubtitle'.tr(),
+                              style: const TextStyle(
+                                fontSize: 11,
+                                color: Color(0xFF8E8299),
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
